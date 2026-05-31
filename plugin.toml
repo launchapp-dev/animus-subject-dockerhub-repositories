@@ -1,0 +1,65 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-dockerhub-repositories"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Docker Hub repositories subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-dockerhub-repositories"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "dockerhub.repository/list",
+  "dockerhub.repository/get",
+  "dockerhub.repository/schema",
+  "health/check",
+]
+subject_kinds = ["dockerhub.repository"]
+
+[[env]]
+key = "DOCKERHUB_SEARCH"
+description = "Optional Docker Hub repository search query. Defaults to postgres."
+required = false
+
+[[env]]
+key = "DOCKERHUB_NAMESPACE"
+description = "Optional local namespace filter."
+required = false
+
+[[env]]
+key = "DOCKERHUB_OFFICIAL"
+description = "Optional local official repository filter. Accepts true or false."
+required = false
+
+[[env]]
+key = "DOCKERHUB_AUTOMATED"
+description = "Optional local automated repository filter. Accepts true or false."
+required = false
+
+[[env]]
+key = "DOCKERHUB_LOCAL_QUERY"
+description = "Optional local text query applied to repository records."
+required = false
+
+[[env]]
+key = "DOCKERHUB_LIMIT"
+description = "Optional maximum repository count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "DOCKERHUB_TOKEN"
+description = "Optional Docker Hub bearer token for private repositories or higher rate limits."
+required = false
+sensitive = true
+
+[[env]]
+key = "DOCKERHUB_API_URL"
+description = "Optional Docker Hub API base URL. Defaults to https://hub.docker.com."
+required = false
